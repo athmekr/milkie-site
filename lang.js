@@ -1,3 +1,29 @@
+// Light, or dark when the visitor chose it with the ☾ button: the one thing kept in this browser, never sent anywhere.
+(function () {
+  var root = document.documentElement, key = 'milkie-theme';
+  function stored() { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121015' : '#FBF7F3');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.textContent = theme === 'dark' ? '☀︎' : '☾';
+      b.setAttribute('aria-pressed', String(theme === 'dark'));
+    });
+  }
+  root.setAttribute('data-theme', stored() === 'dark' ? 'dark' : 'light');
+  document.addEventListener('DOMContentLoaded', function () {
+    apply(root.getAttribute('data-theme'));
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        apply(next);
+        try { if (next === 'dark') localStorage.setItem(key, 'dark'); else localStorage.removeItem(key); } catch (e) {}
+      });
+    });
+  });
+})();
+
 // Picks English or Greek. The choice lives in the address (#el or #en), never in cookies or storage.
 (function () {
   var root = document.documentElement;
