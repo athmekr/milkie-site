@@ -11,7 +11,9 @@
       b.setAttribute('aria-pressed', String(theme === 'dark'));
     });
   }
-  root.setAttribute('data-theme', stored() === 'dark' ? 'dark' : 'light');
+  // ?theme=dark or ?theme=light shows that look without keeping it, for the design gallery's captures.
+  var asked = (location.search.match(/[?&]theme=(dark|light)/) || [])[1];
+  root.setAttribute('data-theme', asked || (stored() === 'dark' ? 'dark' : 'light'));
   document.addEventListener('DOMContentLoaded', function () {
     apply(root.getAttribute('data-theme'));
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
